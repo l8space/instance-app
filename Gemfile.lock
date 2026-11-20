@@ -410,19 +410,6 @@ GEM
       letter_opener (~> 1.9)
       railties (>= 6.1)
       rexml
-    libdatadog (7.0.0.1.0)
-    libdatadog (7.0.0.1.0-aarch64-linux)
-    libdatadog (7.0.0.1.0-x86_64-linux)
-    libddwaf (1.14.0.0.0)
-      ffi (~> 1.0)
-    libddwaf (1.14.0.0.0-aarch64-linux)
-      ffi (~> 1.0)
-    libddwaf (1.14.0.0.0-arm64-darwin)
-      ffi (~> 1.0)
-    libddwaf (1.14.0.0.0-x86_64-darwin)
-      ffi (~> 1.0)
-    libddwaf (1.14.0.0.0-x86_64-linux)
-      ffi (~> 1.0)
     link_header (0.0.8)
     lint_roller (1.1.0)
     linzer (0.7.7)
@@ -826,6 +813,15 @@ GEM
       activerecord (>= 4.0.0)
       railties (>= 4.0.0)
     securerandom (0.4.1)
+    sentry-rails (6.2.0)
+      railties (>= 5.2.0)
+      sentry-ruby (~> 6.2.0)
+    sentry-ruby (6.2.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+    sentry-sidekiq (6.2.0)
+      sentry-ruby (~> 6.2.0)
+      sidekiq (>= 5.0)
     shoulda-matchers (6.5.0)
       activesupport (>= 5.2.0)
     sidekiq (8.0.10)
@@ -976,7 +972,6 @@ DEPENDENCIES
   connection_pool
   csv (~> 3.2)
   database_cleaner-active_record
-  ddtrace
   debug (~> 1.8)
   devise
   devise-two-factor
@@ -1084,6 +1079,9 @@ DEPENDENCIES
   rubyzip (~> 3.0)
   sanitize (~> 7.0)
   scenic (~> 1.7)
+  sentry-rails
+  sentry-ruby
+  sentry-sidekiq
   shoulda-matchers
   sidekiq (< 9)
   sidekiq-bulk (~> 0.2.0)

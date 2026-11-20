@@ -32,6 +32,7 @@ gem 'devise'
 gem 'devise-two-factor'
 
 gem 'sentry-rails'
+gem "sentry-sidekiq"
 gem 'sentry-ruby'
 
 group :pam_authentication, optional: true do
