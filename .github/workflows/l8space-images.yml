@@ -1,0 +1,44 @@
+name: Build l8space container images
+on:
+  push:
+    branches:
+      - production
+      - staging
+      # Lets image changes be built and tested before they are merged
+      - 'docker/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build-image:
+    uses: ./.github/workflows/build-container-image.yml
+    with:
+      file_to_build: Dockerfile
+      push_to_images: |
+        ghcr.io/l8space/instance-app
+      # Build without cache so every image gets the latest Debian security updates
+      cache: false
+      flavor: |
+        latest=false
+      tags: |
+        type=ref,event=branch
+        type=sha,format=long
+
+  build-image-streaming:
+    uses: ./.github/workflows/build-container-image.yml
+    with:
+      file_to_build: streaming/Dockerfile
+      push_to_images: |
+        ghcr.io/l8space/instance-app-streaming
+      cache: false
+      flavor: |
+        latest=false
+      tags: |
+        type=ref,event=branch
+        type=sha,format=long
